@@ -1,0 +1,21 @@
+%% AI-QA-Framework — 6-layer architecture (Slide 5). Render: mmdc -i architecture.mmd -o architecture.svg
+flowchart TB
+    subgraph CONFIG["CONFIGURATION — clients/&lt;name&gt;/ (context + config only)"]
+      direction LR
+      C1[Project context]:::cfg --- C2[Config overrides]:::cfg --- C3[Client knowledge]:::cfg
+    end
+    L6["LAYER 6 · GOVERNANCE — CLAUDE.md (evidence classes, gates, never-approve)"]:::gov
+    L5["LAYER 5 · ORCHESTRATION — QA Orchestrator (15-stage workflow)"]:::orch
+    L4["LAYER 4 · AGENTS — 11 QA Skills"]:::agent
+    L3["LAYER 3 · KNOWLEDGE — RAG (retrieve · ingest · promote)"]:::know
+    L2["LAYER 2 · INTEGRATION — 9 MCP adapters (capability, not vendor)"]:::integ
+    L1["LAYER 1 · EXECUTION — Maestro · Playwright · Proxy · Crash · CI"]:::exec
+    L6 --> L5 --> L4 --> L3 --> L2 --> L1
+    CONFIG -. binds every layer per client .-> L6
+    classDef gov fill:#0B2545,color:#fff,stroke:#0B2545;
+    classDef orch fill:#12B5A5,color:#fff,stroke:#0e8f83;
+    classDef agent fill:#1B6CA8,color:#fff,stroke:#155a8a;
+    classDef know fill:#3E8E7E,color:#fff,stroke:#2f6d61;
+    classDef integ fill:#5A6B7B,color:#fff,stroke:#45525f;
+    classDef exec fill:#2E3B45,color:#fff,stroke:#1f292f;
+    classDef cfg fill:#F4A62A,color:#0B2545,stroke:#c9861f;

@@ -1,0 +1,33 @@
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- Python (deck build scripts) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---- Secrets (never commit real credentials) ----
+.env
+.env.*
+*.secret
+*.key
+*.pem
+secrets.*
+**/config/*.local.*
+
+# ---- Runtime QA outputs (generated per run; keep them out of the framework core) ----
+clients/*/reports/execution/
+clients/*/reports/**/evidence/
+.artifacts/
+*.log
+
+# ---- Notes ----
+# Generated showcase artifacts are intentionally COMMITTED:
+#   docs/EXECUTIVE_PRESENTATION.pptx / .pdf  (portfolio assets)
+# The example client (clients/example-project) is intentionally committed (fictional data only).

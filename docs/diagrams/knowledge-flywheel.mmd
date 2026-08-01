@@ -1,0 +1,16 @@
+%% AI-QA-Framework — Knowledge promotion flywheel (Slide 9). Render: mmdc -i knowledge-flywheel.mmd -o knowledge-flywheel.svg
+flowchart LR
+    F[Confirmed finding\n(defect / pattern)]:::f --> I[Ingest\n(human-approved)]:::i
+    I --> P{Promote?\nN&ge;2 · incident · invariant}:::p
+    P -- yes --> R[Failure-pattern\n+ permanent regression test]:::r
+    P -- no --> K[Client knowledge\n(accrues)]:::k
+    R --> D[Retrieval default\nfor its area]:::d
+    D --> S[Future runs test for it\nautomatically]:::s
+    S -. same bug never ships twice .-> F
+    classDef f fill:#1B6CA8,color:#fff,stroke:#155a8a;
+    classDef i fill:#3E8E7E,color:#fff,stroke:#2f6d61;
+    classDef p fill:#F4A62A,color:#0B2545,stroke:#c9861f;
+    classDef r fill:#12B5A5,color:#fff,stroke:#0e8f83;
+    classDef k fill:#5A6B7B,color:#fff,stroke:#45525f;
+    classDef d fill:#1B6CA8,color:#fff,stroke:#155a8a;
+    classDef s fill:#0B2545,color:#fff,stroke:#0B2545;

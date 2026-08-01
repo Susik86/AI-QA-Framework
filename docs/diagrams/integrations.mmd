@@ -1,0 +1,17 @@
+%% AI-QA-Framework — Vendor-independent MCP integration (Slide 10). Render: mmdc -i integrations.mmd -o integrations.svg
+flowchart LR
+    AG[11 QA Agents]:::ag --> RT{Capability router\n(routing-rules)}:::rt
+    RT --> J[Jira\nrequirements/defects]:::ad
+    RT --> G[GitHub\ncode/change]:::ad
+    RT --> F[Figma\ndesign]:::ad
+    RT --> Z[Zephyr\ntest-management]:::ad
+    RT --> M[Maestro\nmobile-automation]:::ad
+    RT --> P[Playwright\nweb-automation]:::ad
+    RT --> X[Proxy\nnetwork]:::ad
+    RT --> C[Crashlytics\ncrash]:::ad
+    RT --> K[Knowledge Base\nRAG]:::adk
+    classDef ag fill:#1B6CA8,color:#fff,stroke:#155a8a;
+    classDef rt fill:#0B2545,color:#fff,stroke:#0B2545;
+    classDef ad fill:#5A6B7B,color:#fff,stroke:#45525f;
+    classDef adk fill:#12B5A5,color:#fff,stroke:#0e8f83;
+    %% Agents call a CAPABILITY, not a vendor — swapping a tool = 1 adapter change

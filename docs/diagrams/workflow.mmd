@@ -1,0 +1,16 @@
+%% AI-QA-Framework — 15-stage Global QA Workflow (Slide 7). Render: mmdc -i workflow.mmd -o workflow.svg
+flowchart LR
+    A[1 Requirement\nAnalysis]:::a --> B[2 Git Impact]:::a --> C[3 Design\nReview]:::a --> D[4 Gap\nAnalysis]:::a
+    D --> E[5 Risk\nAssessment]:::a --> F[6 Test\nStrategy]:::a --> G[7 Test Case\nGeneration]:::a
+    G --> H[8 Automation\nRecommendation]:::a --> I[9 Automation\nGeneration]:::gate
+    I --> J[10 Execution\n(CI, no AI)]:::exec --> K[11 Proxy]:::a
+    J --> L[12 Crash]:::a
+    K --> M[13 Root Cause\nAnalysis]:::a
+    L --> M
+    M --> N[14 Bug\nReporting]:::gate --> O[15 Release\nReadiness]:::rel --> P([Human\nDecision]):::human
+    classDef a fill:#1B6CA8,color:#fff,stroke:#155a8a;
+    classDef gate fill:#F4A62A,color:#0B2545,stroke:#c9861f;
+    classDef exec fill:#2E3B45,color:#fff,stroke:#1f292f;
+    classDef rel fill:#12B5A5,color:#fff,stroke:#0e8f83;
+    classDef human fill:#0B2545,color:#fff,stroke:#0B2545;
+    %% amber = human-approval gate · release recommends only; human decides

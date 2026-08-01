@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Helvetica,Arial,sans-serif">
+  <rect width="1000" height="560" fill="#F5F7FA"/>
+  <text x="40" y="46" font-size="24" font-weight="bold" fill="#0B2545">AI-QA-Framework — 6-Layer Architecture</text>
+  <text x="40" y="72" font-size="13" fill="#5A6B7B">Dependencies point downward only · Configuration binds every layer per client</text>
+  <!-- layers -->
+  <g>
+    <rect x="40" y="95"  width="800" height="60" rx="8" fill="#0B2545"/>
+    <text x="60" y="132" font-size="15" font-weight="bold" fill="#fff">LAYER 6 · GOVERNANCE</text>
+    <text x="300" y="132" font-size="13" fill="#DDE6EC">CLAUDE.md — evidence classes · human gates · never-approve</text>
+    <rect x="40" y="163" width="800" height="60" rx="8" fill="#12B5A5"/>
+    <text x="60" y="200" font-size="15" font-weight="bold" fill="#fff">LAYER 5 · ORCHESTRATION</text>
+    <text x="300" y="200" font-size="13" fill="#eafffb">QA Orchestrator — the 15-stage workflow</text>
+    <rect x="40" y="231" width="800" height="60" rx="8" fill="#1B6CA8"/>
+    <text x="60" y="268" font-size="15" font-weight="bold" fill="#fff">LAYER 4 · AGENTS</text>
+    <text x="300" y="268" font-size="13" fill="#e6f0f7">11 specialized QA Skills</text>
+    <rect x="40" y="299" width="800" height="60" rx="8" fill="#3E8E7E"/>
+    <text x="60" y="336" font-size="15" font-weight="bold" fill="#fff">LAYER 3 · KNOWLEDGE</text>
+    <text x="300" y="336" font-size="13" fill="#e8f5f1">RAG — retrieve · ingest · promote</text>
+    <rect x="40" y="367" width="800" height="60" rx="8" fill="#5A6B7B"/>
+    <text x="60" y="404" font-size="15" font-weight="bold" fill="#fff">LAYER 2 · INTEGRATION</text>
+    <text x="300" y="404" font-size="13" fill="#e9edf1">9 MCP adapters — capability, not vendor</text>
+    <rect x="40" y="435" width="800" height="60" rx="8" fill="#2E3B45"/>
+    <text x="60" y="472" font-size="15" font-weight="bold" fill="#fff">LAYER 1 · EXECUTION</text>
+    <text x="300" y="472" font-size="13" fill="#dfe5e9">Maestro · Playwright · Proxy · Crash · CI</text>
+  </g>
+  <!-- downward arrow -->
+  <g stroke="#8A97A3" stroke-width="3" fill="none" marker-end="url(#ah)">
+    <line x1="20" y1="100" x2="20" y2="495"/>
+  </g>
+  <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 Z" fill="#8A97A3"/></marker></defs>
+  <!-- config rail -->
+  <rect x="860" y="95" width="100" height="400" rx="8" fill="#F4A62A"/>
+  <text x="910" y="270" font-size="13" font-weight="bold" fill="#0B2545" text-anchor="middle">CONFIG</text>
+  <text x="910" y="290" font-size="11" fill="#0B2545" text-anchor="middle">clients/&lt;name&gt;/</text>
+  <text x="910" y="308" font-size="11" fill="#0B2545" text-anchor="middle">binds every</text>
+  <text x="910" y="324" font-size="11" fill="#0B2545" text-anchor="middle">layer per client</text>
+</svg>

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Documentation
+    url: https://github.com/susikkarapetyan25/AI-QA-Framework/tree/main/docs
+    about: Architecture, workflow, governance, onboarding, extending, glossary.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/susikkarapetyan25/AI-QA-Framework/security/advisories/new
+    about: Please report vulnerabilities privately (see SECURITY.md) — do not open a public issue.
+  - name: 🗺️ Roadmap
+    url: https://github.com/susikkarapetyan25/AI-QA-Framework/blob/main/ROADMAP.md
+    about: See what's planned for v1.1 and v2.0 before requesting a feature.

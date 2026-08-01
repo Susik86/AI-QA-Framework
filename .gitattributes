@@ -1,0 +1,22 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Explicit text types
+*.md      text
+*.yaml    text
+*.yml     text
+*.mmd     text
+*.svg     text
+*.py      text
+
+# Binary (do not diff / normalize)
+*.pptx    binary
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+
+# GitHub Linguist: keep docs/examples from skewing language stats
+docs/**            linguist-documentation
+*.md               linguist-documentation
+clients/**         linguist-vendored
+docs/build_*.py    linguist-generated=false

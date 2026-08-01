@@ -1,0 +1,44 @@
+# Notely (example-project) — config OVERRIDES only.
+# effective = framework config/ defaults ⊕ this file (client wins). Omit anything inherited unchanged.
+# Secrets are REFERENCES (secrets-manager/env keys), never values.
+
+client: example-project
+
+# --- Enabled skills / plugins (all 11 agents + orchestrator inherited; toggle plugins here) ---
+skills:
+  enabled: [all]                 # inherit the full core agent set
+plugins:
+  enabled: []                    # none yet; e.g. add [accessibility, api-contract] when available
+
+# --- MCP endpoints + credential references (adapters read these; see integrations/*) ---
+mcp:
+  jira:        { base_url: "https://notely.atlassian.net", projects: ["NOTE","NQA"], auth_ref: "NOTELY_JIRA_TOKEN" }
+  github:      { repos: ["notely/app-mobile","notely/app-web","notely/api"], default_branch: "main", auth_ref: "NOTELY_GH_TOKEN" }
+  figma:       { files: ["<web>","<mobile>","<ink-ds>"], auth_ref: "NOTELY_FIGMA_TOKEN" }
+  zephyr:      { project: "NQA", auth_ref: "NOTELY_ZEPHYR_TOKEN" }
+  maestro:     { devices: ["PIXEL6-<serial>","A22-<serial>"], app_id: "com.notely.app" }
+  playwright:  { base_urls: { dev: "https://dev.notely.example", staging: "https://staging.notely.example" }, auth_ref: "NOTELY_TEST_OWNER" }
+  proxy:       { method: "mitmproxy", scope: "dev,staging", ca_trust: "test-devices" }
+  crashlytics: { app: "notely-mobile", auth_ref: "NOTELY_CRASHLYTICS_KEY" }
+  knowledge:   { scope: "framework+client" }
+
+# --- Environments ---
+environments:
+  default: staging
+  allowed: [dev, staging]        # prod excluded from write-flow/security/perf testing (see authorized scope)
+
+# --- Release gates (override framework defaults) ---
+release_gates:
+  crash_free_min: 99.5           # %
+  block_on: [blocker, high]      # open Blocker/High → NO-GO
+  require_green: [smoke, impact-regression]
+
+# --- Severity/threshold tweaks (else inherit config/severity-taxonomy.yaml) ---
+severity_overrides: {}           # none — inherit framework taxonomy
+
+# --- Authorized testing scope (mirrors project-context §8) ---
+authorized_scope:
+  functional: [dev, staging]
+  performance: [dev, staging]    # NOT prod
+  security_observation: [dev, staging]
+  destructive: none              # never
